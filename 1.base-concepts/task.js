@@ -19,9 +19,7 @@ function solveEquation(a, b, c) {
 }
 
 function calculateTotalMortgage(percent, contribution, amount, countMonths) {
-  
   const monthlyPercent = (percent / 100) / 12;
-
   const creditBody = amount - contribution;
 
   if (creditBody <= 0) {
@@ -31,9 +29,9 @@ function calculateTotalMortgage(percent, contribution, amount, countMonths) {
   const monthlyPayment =
     creditBody * (monthlyPercent + (monthlyPercent / (((1 + monthlyPercent) ** countMonths) - 1)));
 
-  const totalAmount = monthlyPayment * countMonths + contribution;
+  const totalAmount = monthlyPayment * countMonths;
 
-  return Number(totalAmount.toFixed(2));
+  return Math.round(totalAmount * 100) / 100;
 }
 
 console.log(calculateTotalMortgage(10, 0, 50000, 12));     // 52749.53
